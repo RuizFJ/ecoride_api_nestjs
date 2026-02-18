@@ -1,11 +1,12 @@
 import { Injectable, Inject, ConflictException } from '@nestjs/common';
 import { Pool } from 'pg';
+import { CreateUserDto } from './dto/create-user.dto';
 
 @Injectable()
 export class UsersService {
   constructor(@Inject('DATABASE_POOL') private readonly pool: Pool) {}
 
-  async create(userData: any) {
+  async create(userData: CreateUserDto) {
     const { username, email, password, role } = userData;
     const query = `
       INSERT INTO users (username, email, password, role)
