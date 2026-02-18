@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:14.3
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: ecoride
+    ports:
+      - "5442:5432"
+    container_name: ecorideDB
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
